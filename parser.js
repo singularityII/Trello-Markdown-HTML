@@ -116,7 +116,7 @@ function parseTrelloMarkdown(rawText, savedTheme = DEFAULT_THEME) {
     codeLines = [];
   };
   const renderListLine = (line) => {
-    const match = line.match(/^(\s*)([-*+] |•\s+)(.*)$/);
+    const match = line.match(/^(\s*)(\\?[-*+] |•\s+)(.*)$/);
     if (!match) return false;
     flushParagraph();
     const depth = Math.floor(match[1].replace(/\t/g, '  ').length / 2);
